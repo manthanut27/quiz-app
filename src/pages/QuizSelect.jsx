@@ -1,64 +1,44 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { Link, useNavigate } from 'react-router-dom'
 import { useQuiz } from '../context/QuizContext'
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.1, delayChildren: 0.2 }
-  },
-  exit: { opacity: 0, x: 100, transition: { duration: 0.3 } }
-}
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
-}
 
 const categories = [
   {
     id: 'html',
     name: 'HTML',
-    description: 'Structure & Markup',
+    description: 'Elements, forms, links, and document structure.',
     icon: '/icons/html.svg',
-    color: '#E44D26'
   },
   {
     id: 'css',
     name: 'CSS',
-    description: 'Styling & Layout',
+    description: 'Selectors, box model, spacing, and layout.',
     icon: '/icons/css.svg',
-    color: '#264DE4'
   },
   {
     id: 'js',
     name: 'JavaScript',
-    description: 'Logic & Interactivity',
+    description: 'Variables, functions, DOM events, and control flow.',
     icon: '/icons/js.svg',
-    color: '#F7DF1E'
-  }
+  },
 ]
 
 function QuizSelect() {
   const navigate = useNavigate()
-  const { setUserName, setCategory, resetQuiz } = useQuiz()
-  const [name, setName] = useState('')
-  const [selectedCategory, setSelectedCategory] = useState('')
+  const { userName, setUserName, category, setCategory, resetQuiz } = useQuiz()
+  const [name, setName] = useState(userName || '')
+  const [selectedCategory, setSelectedCategory] = useState(category || '')
   const [errors, setErrors] = useState({})
-  const [isShaking, setIsShaking] = useState(false)
 
-  const handleSubmit = () => {
+  const handleSubmit = (e) => {
+    e.preventDefault()
     const newErrors = {}
 
-    if (!name.trim()) newErrors.name = 'Please enter your name'
-    if (!selectedCategory) newErrors.category = 'Please select a category'
+    if (!name.trim()) newErrors.name = 'Enter a player name to continue.'
+    if (!selectedCategory) newErrors.category = 'Select a quiz track.'
 
-    if (Object.keys(newErrors).length) {
+    if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors)
-      setIsShaking(true)
-      setTimeout(() => setIsShaking(false), 500)
       return
     }
 
@@ -69,98 +49,95 @@ function QuizSelect() {
   }
 
   return (
-    <motion.div
-      className="quiz-select-page"
-      variants={containerVariants}
-      initial="hidden"
-      animate="visible"
-      exit="exit"
-    >
-      <div className="bg-gradient" />
+    <section className="page-section" aria-labelledby="select-h">
+      <div className="wrap">
+        <div className="page-head">
+          <div>
+            <h1 id="select-h">Choose a quiz track</h1>
+            <p>Enter your name and pick HTML, CSS, or JavaScript to start the 10-question timer.</p>
+          </div>
+          <Link className="btn btn--secondary" to="/">
+            Return home
+          </Link>
+        </div>
 
-      <motion.div className="back-link" variants={itemVariants}>
-        <motion.button
-          onClick={() => navigate('/')}
-          className="btn-back"
-          whileHover={{ x: -5 }}
-          whileTap={{ scale: 0.95 }}
-        >
-          ← Back to Home
-        </motion.button>
-      </motion.div>
-
-      <motion.div className="select-header" variants={itemVariants}>
-        <h1>Let's get started!</h1>
-        <p>Enter your name and choose your quiz category</p>
-      </motion.div>
-
-      <motion.div
-        className="select-card"
-        variants={itemVariants}
-        animate={isShaking ? { x: [-10, 10, -10, 10, 0] } : {}}
-        transition={{ duration: 0.4 }}
-      >
-        {/* Name Input */}
-        <div className="input-group">
-          <label>Your Name</label>
-          <div className={`input-wrapper ${errors.name ? 'error' : ''}`}>
-            <img src="/icons/user.svg" alt="User" />
+        <form className="quiz-panel stack-6" onSubmit={handleSubmit} noValidate>
+          <div className="field">
+            <label htmlFor="player-name">Player name</label>
             <input
+              id="player-name"
+              className="field__input"
               type="text"
-              placeholder="Enter your name..."
+              placeholder="Enter your name"
               value={name}
               onChange={(e) => {
                 setName(e.target.value)
-                setErrors({ ...errors, name: '' })
+                if (errors.name) setErrors((prev) => ({ ...prev, name: '' }))
               }}
-              onKeyDown={(e) => e.key === 'Enter' && handleSubmit()}
+              aria-invalid={Boolean(errors.name)}
+              aria-describedby={errors.name ? 'player-name-error' : undefined}
             />
+            {errors.name && (
+              <span id="player-name-error" className="field__error" role="alert">
+                {errors.name}
+              </span>
+            )}
           </div>
-          {errors.name && <span className="error-text">{errors.name}</span>}
-        </div>
 
-        {/* Category Selection */}
-        <div className="category-group">
-          <label>Select Quiz Category</label>
-          {errors.category && <span className="error-text">{errors.category}</span>}
-
-          <div className="categories">
-            {categories.map((cat, index) => (
-              <motion.div
-                key={cat.id}
-                className={`category-card ${selectedCategory === cat.id ? 'selected' : ''}`}
-                onClick={() => {
-                  setSelectedCategory(cat.id)
-                  setErrors({ ...errors, category: '' })
-                }}
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.3 + index * 0.1 }}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <div className="category-icon">
-                  <img src={cat.icon} alt={cat.name} />
-                </div>
-                <strong>{cat.name}</strong>
-                <small>{cat.description}</small>
-                {selectedCategory === cat.id && <div className="check-mark">✓</div>}
-              </motion.div>
-            ))}
+          <div className="field">
+            <label id="track-group-label">Quiz track</label>
+            <div
+              className="track-grid"
+              role="group"
+              aria-labelledby="track-group-label"
+            >
+              {categories.map((cat) => {
+                const isSelected = selectedCategory === cat.id
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    className={`track-card ${isSelected ? 'is-selected' : ''}`}
+                    onClick={() => {
+                      setSelectedCategory(cat.id)
+                      if (errors.category) setErrors((prev) => ({ ...prev, category: '' }))
+                    }}
+                    aria-pressed={isSelected}
+                  >
+                    <div className="track-card__top">
+                      <img
+                        className="track-card__icon"
+                        src={cat.icon}
+                        alt=""
+                        aria-hidden="true"
+                        width="36"
+                        height="36"
+                      />
+                      <span className="track-card__meta">
+                        {isSelected ? 'Selected' : '10 questions'}
+                      </span>
+                    </div>
+                    <span className="track-card__title">{cat.name}</span>
+                    <span className="track-card__desc">{cat.description}</span>
+                  </button>
+                )
+              })}
+            </div>
+            {errors.category && (
+              <span className="field__error" role="alert">
+                {errors.category}
+              </span>
+            )}
           </div>
-        </div>
 
-        {/* Buttons */}
-        <div className="action-buttons">
-          <button className="btn btn-secondary2" onClick={() => navigate('/')}>
-            Back
-          </button>
-          <button className="btn btn-primary" onClick={handleSubmit}>
-            Start Quiz →
-          </button>
-        </div>
-      </motion.div>
-    </motion.div>
+          <div className="btn-row">
+            <button type="submit" className="btn btn--primary">
+              Start quiz
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
   )
 }
 

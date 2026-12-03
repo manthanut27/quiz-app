@@ -1,23 +1,12 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { motion } from 'framer-motion'
 import { useQuiz } from '../context/QuizContext'
 
-/* -------------------- Animations -------------------- */
-
-const containerVariants = {
-  hidden: { opacity: 0, scale: 0.9 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    transition: { duration: 0.4, ease: 'easeOut' },
-  },
-  exit: { opacity: 0, scale: 0.9, transition: { duration: 0.25 } },
+const TRACK_LABELS = {
+  html: 'HTML',
+  css: 'CSS',
+  js: 'JavaScript',
 }
-
-const confettiColors = ['#32b7bc', '#8970d4', '#de6c66', '#F9BC06', '#20c997']
-
-/* -------------------- Score Logic -------------------- */
 
 function calculateResult({ score, totalQuestions, passPercentage = 50 }) {
   const safeTotal = Math.max(totalQuestions || 0, 0)
@@ -28,24 +17,20 @@ function calculateResult({ score, totalQuestions, passPercentage = 50 }) {
 
   const passed = percentage >= passPercentage
 
-  let message, emoji, grade
+  let message, grade
 
   if (percentage >= 90) {
     grade = 'A+'
-    message = "Outstanding! You're a master!"
-    emoji = '🏆'
+    message = 'Strong command of the fundamentals.'
   } else if (percentage >= 70) {
     grade = 'A'
-    message = 'Great job! Well done!'
-    emoji = '🎉'
+    message = 'Solid score across the track.'
   } else if (percentage >= passPercentage) {
     grade = 'B'
-    message = 'Good effort! You passed!'
-    emoji = '👍'
+    message = 'Passing score. Review missed questions and retry.'
   } else {
     grade = 'F'
-    message = "Keep practicing! You'll get better!"
-    emoji = '💪'
+    message = 'Below passing threshold. Review the track and try again.'
   }
 
   return {
@@ -55,60 +40,12 @@ function calculateResult({ score, totalQuestions, passPercentage = 50 }) {
     passed,
     grade,
     message,
-    emoji,
   }
 }
-
-/* -------------------- Confetti -------------------- */
-
-function Confetti() {
-  const [particles, setParticles] = useState([])
-
-  useEffect(() => {
-    setParticles(
-      Array.from({ length: 50 }, (_, i) => ({
-        id: i,
-        x: Math.random() * 100,
-        delay: Math.random() * 1.5,
-        duration: 2 + Math.random() * 2,
-        color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
-        size: 6 + Math.random() * 8,
-      }))
-    )
-  }, [])
-
-  return (
-    <div className="confetti-container">
-      {particles.map(p => (
-        <motion.div
-          key={p.id}
-          className="confetti-particle"
-          style={{
-            left: `${p.x}%`,
-            width: p.size,
-            height: p.size,
-            backgroundColor: p.color,
-          }}
-          initial={{ y: -20, opacity: 1 }}
-          animate={{ y: '100vh', opacity: 0, rotate: 360 }}
-          transition={{
-            duration: p.duration,
-            delay: p.delay,
-            ease: 'linear',
-            repeat: Infinity,
-          }}
-        />
-      ))}
-    </div>
-  )
-}
-
-/* -------------------- Score Page -------------------- */
 
 function Score() {
   const navigate = useNavigate()
   const { userName, score, totalQuestions, category } = useQuiz()
-  const [showConfetti, setShowConfetti] = useState(false)
 
   const result = useMemo(
     () =>
@@ -120,112 +57,119 @@ function Score() {
     [score, totalQuestions]
   )
 
-  const { percentage, passed, message, emoji } = result
+  const { percentage, passed, grade, message } = result
 
-  /* Block illegal access */
   useEffect(() => {
     if (!totalQuestions || totalQuestions <= 0) {
       navigate('/', { replace: true })
     }
   }, [totalQuestions, navigate])
 
-  /* Celebration */
-  useEffect(() => {
-    setShowConfetti(passed)
-  }, [passed])
+  const trackLabel = TRACK_LABELS[category] || category?.toUpperCase() || 'Quiz'
+  const playerLabel = userName?.trim() || 'Anonymous'
 
   return (
-    <motion.div
-      className="score-page"
-      variants={containerVariants}
-      initial="hidden"
-      animate="visible"
-      exit="exit"
-    >
-      {showConfetti && <Confetti />}
-
-      <div className="score-card">
-        {/* Status */}
-        <div className={`status-badge ${passed ? 'passed' : 'failed'}`}>
-          {passed ? '✅ PASSED' : '❌ FAILED'}
+    <section className="page-section">
+      <div className="wrap">
+        <div className="page-head">
+          <div>
+            <h1>Quiz results</h1>
+            <p>
+              {playerLabel} · {trackLabel} track
+            </p>
+          </div>
+          <span
+            className="pill mono"
+            style={{
+              borderColor: passed ? 'var(--ok)' : 'var(--err)',
+              color: passed ? 'var(--ok)' : 'var(--err)',
+            }}
+          >
+            {passed ? 'Passed' : 'Did not pass'}
+          </span>
         </div>
 
-        <h1>Quiz Completed</h1>
+        <div className="quiz-panel">
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'baseline',
+              justifyContent: 'space-between',
+              gap: 'var(--s-4)',
+              marginBottom: 'var(--s-4)',
+            }}
+          >
+            <div className="t-stat mono">{percentage}%</div>
+            <div className="mono t-small muted">
+              Grade {grade} · {result.score} of {result.totalQuestions} correct
+            </div>
+          </div>
 
-        <p className="player-name">
-          Well done, <span>{userName}</span>
-        </p>
-
-        {/* Score Ring */}
-        <div className="score-circle">
-          <svg viewBox="0 0 120 120" className="score-ring">
-            <circle cx="60" cy="60" r="54" className="score-ring-bg" />
-            <motion.circle
-              cx="60"
-              cy="60"
-              r="54"
-              className={`score-ring-progress ${passed ? 'passed' : 'failed'}`}
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: percentage / 100 }}
-              transition={{ duration: 1.2, ease: 'easeOut' }}
+          <div
+            className="quiz-progress"
+            role="progressbar"
+            aria-valuenow={percentage}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label="Final score percentage"
+          >
+            <div
+              className="quiz-progress__fill"
+              style={{
+                width: `${percentage}%`,
+                background: passed ? 'var(--ok)' : 'var(--err)',
+              }}
             />
-          </svg>
+          </div>
 
-          <div className="score-value">
-            <span className="percentage">{percentage}%</span>
-            <span className="score-detail">
-              {result.score} / {result.totalQuestions}
-            </span>
+          <p className="t-lead" style={{ marginBottom: 'var(--s-6)' }}>
+            {message}
+          </p>
+
+          <ul className="rows" style={{ marginBottom: 'var(--s-7)' }}>
+            <li>
+              <span className="rows__name">Track</span>
+              <span className="mono">{trackLabel}</span>
+            </li>
+            <li>
+              <span className="rows__name">Correct answers</span>
+              <span className="mono">
+                {result.score} / {result.totalQuestions}
+              </span>
+            </li>
+            <li>
+              <span className="rows__name">Pass threshold</span>
+              <span className="mono">50%</span>
+            </li>
+          </ul>
+
+          <div className="btn-row">
+            <button
+              type="button"
+              className="btn btn--primary"
+              onClick={() => navigate('/quiz-select')}
+            >
+              Play again
+            </button>
+            <button
+              type="button"
+              className="btn btn--secondary"
+              onClick={() => navigate('/leaderboard')}
+            >
+              View leaderboard
+            </button>
+            <button
+              type="button"
+              className="btn btn--secondary"
+              onClick={() => navigate('/')}
+            >
+              Return home
+            </button>
           </div>
         </div>
-
-        {/* Message */}
-        <div className="result-message">
-          <span className="emoji">{emoji}</span>
-          <p>{message}</p>
-        </div>
-
-        {/* Category */}
-        <div className="category-completed">
-          Category: <span>{category?.toUpperCase()}</span>
-        </div>
-
-        {/* Actions — RESTORED UI */}
-        <motion.div
-          className="score-actions"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
-        >
-          <motion.button
-            className="btn btn-primary"
-            onClick={() => navigate('/quiz-select')}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            🔄 Play Again
-          </motion.button>
-
-          <motion.button
-            className="btn btn-secondary1"
-            onClick={() => navigate('/leaderboard')}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            🏆 Leaderboard
-          </motion.button>
-
-          <motion.button
-            className="btn btn-outline"
-            onClick={() => navigate('/')}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            🏠 Home
-          </motion.button>
-        </motion.div>
       </div>
-    </motion.div>
+    </section>
   )
 }
 

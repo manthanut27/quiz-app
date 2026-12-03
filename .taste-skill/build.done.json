@@ -1,0 +1,11 @@
+{
+ "page": "dist/index.html",
+ "dir": "C:\\Users\\manthan\\Desktop\\dev projects\\quiz-app",
+ "kind": "software",
+ "start": "2026-12-03T16:27:23.730Z",
+ "by": "start.mjs",
+ "url": null,
+ "root": "dist",
+ "category": "Web development quiz app",
+ "primary": "Start a quiz"
+}

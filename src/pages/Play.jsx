@@ -1,10 +1,15 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { motion } from 'framer-motion'
 import { useQuiz } from '../context/QuizContext'
 import { getQuestionsByCategory } from '../data/questions'
 
 const QUESTION_TIME = 15
+
+const TRACK_LABELS = {
+  html: 'HTML',
+  css: 'CSS',
+  js: 'JavaScript',
+}
 
 function Play() {
   const navigate = useNavigate()
@@ -26,8 +31,6 @@ function Play() {
   const [timeLeft, setTimeLeft] = useState(QUESTION_TIME)
   const [isTimerActive, setIsTimerActive] = useState(true)
 
-  /* ================= INIT ================= */
-
   useEffect(() => {
     if (!category) {
       navigate('/quiz-select')
@@ -43,8 +46,6 @@ function Play() {
 
     setQuestions(loadedQuestions)
   }, [category, navigate])
-
-  /* ================= TIMER ================= */
 
   const handleTimeUp = useCallback(() => {
     setIsTimerActive(false)
@@ -76,27 +77,51 @@ function Play() {
     return () => clearInterval(timer)
   }, [isTimerActive, showFeedback, handleTimeUp])
 
-  /* ================= HANDLERS ================= */
+  const handleOptionSelect = useCallback(
+    (index) => {
+      if (showFeedback) return
+      setSelectedOption(index)
+    },
+    [showFeedback]
+  )
 
-  const handleOptionSelect = (index) => {
-    if (showFeedback) return
-    setSelectedOption(index)
-  }
+  const finishQuiz = useCallback(() => {
+    const total = questions.length
+    const finalScore = score
+    const status = finalScore >= total * 0.5 ? 'PASSED' : 'FAILED'
+    const safeName = userName?.trim() || 'Anonymous'
 
-  const handleSubmit = () => {
+    setScore(finalScore)
+    setTotalQuestions(total)
+    setQuizStatus(status)
+    saveToLeaderboard(safeName, finalScore, total, category)
+
+    navigate('/score')
+  }, [
+    questions.length,
+    score,
+    userName,
+    category,
+    setScore,
+    setTotalQuestions,
+    setQuizStatus,
+    saveToLeaderboard,
+    navigate,
+  ])
+
+  const handleSubmit = useCallback(() => {
     if (selectedOption === null || showFeedback) return
 
-    const correct =
-      selectedOption === questions[currentIndex].answer
+    const correct = selectedOption === questions[currentIndex].answer
 
     setIsCorrect(correct)
     if (correct) setLocalScore((prev) => prev + 1)
 
     setShowFeedback(true)
     setIsTimerActive(false)
-  }
+  }, [selectedOption, showFeedback, questions, currentIndex])
 
-  const handleNext = () => {
+  const handleNext = useCallback(() => {
     if (!showFeedback) {
       handleSubmit()
       return
@@ -112,119 +137,188 @@ function Play() {
     } else {
       finishQuiz()
     }
-  }
+  }, [showFeedback, handleSubmit, currentIndex, questions.length, finishQuiz])
 
-  const finishQuiz = () => {
-    const total = questions.length
-    const finalScore = score
-    const status = finalScore >= total * 0.5 ? 'PASSED' : 'FAILED'
-    const safeName = userName?.trim() || 'Anonymous'
+  useEffect(() => {
+    if (!questions.length) return
 
-    setScore(finalScore)
-    setTotalQuestions(total)
-    setQuizStatus(status)
-    saveToLeaderboard(safeName, finalScore, total, category)
+    const onKeyDown = (event) => {
+      if (event.ctrlKey || event.metaKey || event.altKey) return
 
-    navigate('/score')
-  }
+      const key = event.key.toLowerCase()
+      const keyMap = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3 }
 
-  /* ================= LOADING ================= */
+      if (!showFeedback && key in keyMap) {
+        const optionIndex = keyMap[key]
+        if (optionIndex < questions[currentIndex].options.length) {
+          event.preventDefault()
+          handleOptionSelect(optionIndex)
+        }
+        return
+      }
+
+      if (event.key === 'Enter' && (selectedOption !== null || showFeedback)) {
+        const activeTag = document.activeElement?.tagName
+        if (activeTag === 'BUTTON') return
+        event.preventDefault()
+        handleNext()
+      }
+    }
+
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [questions, currentIndex, showFeedback, selectedOption, handleOptionSelect, handleNext])
 
   if (!questions.length) {
     return (
-      <div className="loading">
-        <motion.div
-          className="spinner"
-          animate={{ rotate: 360 }}
-          transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
-        />
-      </div>
+      <section className="page-section">
+        <div className="wrap">
+          <div className="quiz-panel">
+            <p className="t-body muted">Loading questions...</p>
+          </div>
+        </div>
+      </section>
     )
   }
 
   const currentQuestion = questions[currentIndex]
   const progress = ((currentIndex + 1) / questions.length) * 100
-
-  /* ================= UI ================= */
+  const trackLabel = TRACK_LABELS[category] || category?.toUpperCase() || 'Quiz'
+  const correctLetter = String.fromCharCode(65 + currentQuestion.answer)
 
   return (
-    <motion.div className="play-page">
-      <div className="play-header">
-        <div className="category-badge">{category?.toUpperCase()}</div>
-        <div className="user-greeting">
-          Hi, <span className="user-name">{userName || 'Player'}</span>
+    <section className="page-section">
+      <div className="wrap">
+        <div className="page-head">
+          <div>
+            <h1>{trackLabel} quiz</h1>
+            <p>
+              Player: {userName?.trim() || 'Anonymous'} · 10 questions, 15 seconds each.
+            </p>
+          </div>
+          <div className="mono t-small muted">
+            Score {score} / {questions.length}
+          </div>
         </div>
-      </div>
 
-      <div className="progress-container">
-        <div className="progress-info">
-          <span>
-            Question {currentIndex + 1} of {questions.length}
-          </span>
-          <span>{Math.round(progress)}% Complete</span>
-        </div>
-        <div className="progress-bar">
-          <motion.div
-            className="progress-fill"
-            animate={{ width: `${progress}%` }}
-          />
-        </div>
-      </div>
+        <div className="quiz-panel">
+          <div className="quiz-bar">
+            <span className="mono t-small muted">
+              Question {currentIndex + 1} of {questions.length}
+            </span>
+            <span
+              className={`quiz-timer ${timeLeft <= 5 ? 'is-urgent' : ''}`}
+              aria-live="polite"
+            >
+              {timeLeft}s
+            </span>
+          </div>
 
-      <div className={`timer ${timeLeft <= 5 ? 'warning' : ''}`}>
-        <span className="timer-text">{timeLeft}</span>
-      </div>
-
-      <div className="quiz-card">
-        <p className="question-label">Question:</p>
-        <h2 className="question-text">{currentQuestion.question}</h2>
-
-        <div className="options-container">
-          {currentQuestion.options.map((option, index) => (
+          <div
+            className="quiz-progress"
+            role="progressbar"
+            aria-valuenow={Math.round(progress)}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label="Quiz progress"
+          >
             <div
-              key={index}
-              className={`option
-                ${selectedOption === index ? 'selected' : ''}
-                ${showFeedback && index === currentQuestion.answer ? 'correct' : ''}
-                ${showFeedback &&
+              className="quiz-progress__fill"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
+
+          <h2
+            style={{
+              fontSize: 'var(--t-h3)',
+              fontWeight: 500,
+              lineHeight: 1.3,
+            }}
+          >
+            {currentQuestion.question}
+          </h2>
+
+          <div className="quiz-options" role="group" aria-label="Answer options">
+            {currentQuestion.options.map((option, index) => {
+              const optionLetter = String.fromCharCode(65 + index)
+              const isSelected = selectedOption === index && !showFeedback
+              const isOptionCorrect =
+                showFeedback && index === currentQuestion.answer
+              const isOptionWrong =
+                showFeedback &&
                 selectedOption === index &&
                 index !== currentQuestion.answer
-                  ? 'incorrect'
-                  : ''}
-              `}
-              onClick={() => handleOptionSelect(index)}
-            >
-              <span className="option-letter">
-                {String.fromCharCode(65 + index)}
-              </span>
-              <span className="option-text">{option}</span>
-            </div>
-          ))}
-        </div>
 
-        {showFeedback && (
-          <div className={`feedback-message ${isCorrect ? 'correct' : 'incorrect'}`}>
-            {isCorrect ? '🎉 Correct!' : '❌ Incorrect!'}
+              const stateClass = isOptionCorrect
+                ? 'is-correct'
+                : isOptionWrong
+                  ? 'is-wrong'
+                  : isSelected
+                    ? 'is-selected'
+                    : ''
+
+              return (
+                <button
+                  key={index}
+                  type="button"
+                  className={`quiz-option ${stateClass}`.trim()}
+                  onClick={() => handleOptionSelect(index)}
+                  disabled={showFeedback}
+                  aria-pressed={selectedOption === index}
+                >
+                  <span className="quiz-option__key">{optionLetter}</span>
+                  <span>{option}</span>
+                </button>
+              )
+            })}
           </div>
-        )}
 
-        <button
-          className="btn btn-primary btn-next"
-          onClick={handleNext}
-          disabled={selectedOption === null && !showFeedback}
-        >
-          {showFeedback
-            ? currentIndex < questions.length - 1
-              ? 'Next Question →'
-              : 'See Results'
-            : 'Submit Answer'}
-        </button>
-      </div>
+          <div
+            style={{
+              marginTop: 'var(--s-6)',
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 'var(--s-4)',
+            }}
+          >
+            <div className="btn-row">
+              <button
+                type="button"
+                className="btn btn--primary"
+                onClick={handleNext}
+                disabled={selectedOption === null && !showFeedback}
+              >
+                {showFeedback
+                  ? currentIndex < questions.length - 1
+                    ? 'Next question'
+                    : 'See results'
+                  : 'Submit answer'}
+              </button>
 
-      <div className="current-score">
-        Score: <span>{score}</span> / {questions.length}
+              {showFeedback ? (
+                <span
+                  className="t-small mono"
+                  role="status"
+                  style={{ color: isCorrect ? 'var(--ok)' : 'var(--err)' }}
+                >
+                  {isCorrect
+                    ? 'Correct.'
+                    : timeLeft === 0 && selectedOption === null
+                      ? `Time expired. Correct answer: ${correctLetter}.`
+                      : `Incorrect. Correct answer: ${correctLetter}.`}
+                </span>
+              ) : (
+                <span className="t-small muted mono">
+                  Keys A-D or 1-4 to select
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
       </div>
-    </motion.div>
+    </section>
   )
 }
 

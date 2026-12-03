@@ -1,14 +1,68 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-ground="sky" data-buttons="solid" data-motion>
   <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/assests/puzzle-icon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Web Dev Quiz Challenge</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Jersey+10&display=swap" rel="stylesheet">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>WebDev Quiz: HTML, CSS &amp; JavaScript challenges for developers</title>
+    <meta name="description" content="Timed 10-question quizzes across HTML, CSS and JavaScript with instant scoring and a local leaderboard." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="WebDev Quiz: HTML, CSS &amp; JavaScript challenges for developers" />
+    <meta property="og:description" content="Timed 10-question quizzes across HTML, CSS and JavaScript with instant scoring and a local leaderboard." />
+    <meta property="og:image" content="/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#0a0d14" />
+    <!-- <link rel="canonical" href="https://webdevquiz.example/"> -->
+    <meta name="site-kind" content="software" />
+    <meta name="page-type" content="software" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400..700&family=Chivo+Mono:wght@400..500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/system.css" />
+    <link rel="stylesheet" href="/assets/ui/cards.css" />
+    <link rel="stylesheet" href="/assets/motion/motion.css" />
+    <link rel="stylesheet" href="/assets/backgrounds/backgrounds.css" />
+    <link rel="stylesheet" href="/assets/layout/layout.css" />
+    <link rel="stylesheet" href="/assets/icons/icon.css" />
+    <link rel="stylesheet" href="/assets/ui/base.css" />
+    <style>
+      :root {
+        --p-bg: #0a0d14; --p-surface: #131824; --p-ink: #e9edf3; --p-muted: #8891a1;
+        --p-accent: #5ab9fc; --p-accent-ink: #0a0d14; --p-action: #5ab9fc; --p-action-ink: #0a0d14;
+        --p-inv-bg: #e9edf3; --p-inv-surface: #d7dbe1; --p-inv-ink: #0a0d14; --p-inv-muted: #54575f;
+        --p-inv-accent: #0a0d14; --p-inv-accent-ink: #e9edf3; --p-inv-action: #0a0d14; --p-inv-action-ink: #e9edf3;
+        --font-display: "Chivo", system-ui, sans-serif;
+        --font-text: "Chivo", system-ui, sans-serif;
+        --font-mono: "Chivo Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+        --display-weight: 400;
+        --display-tracking: -0.03em;
+        --display-tracking-xl: -0.04em;
+        --ly-scale: 0.96;
+      }
+    </style>
+    <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+    <script src="/assets/backgrounds/backgrounds.js"></script>
+    <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+    <link rel="modulepreload" href="/assets/moments/moments.js" />
+    <link rel="modulepreload" href="/assets/moments/lib.js" />
+    <link rel="modulepreload" href="/assets/moments/liquid-type/moment.js" />
   </head>
   <body>
+    <!-- type: software
+         deal: hero split, nav nav-centre, close close-word, footer footer-columns, rhythm dark-band, buttons solid, mark arc, palette blue-black-cornflower, type chivo
+         moments: liquid-type (hero) -->
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
+    <script type="module" src="/assets/system.js"></script>
+    <script type="module" src="/assets/motion/motion.js"></script>
+    <script type="module" src="/assets/layout/layout.js"></script>
+    <script type="module" src="/assets/moments/moments.js"></script>
+    <script>
+      window.__mountMoments = function () {
+        return import('/assets/moments/moments.js')
+          .then(function (m) { if (m && m.mountAll) m.mountAll(document); })
+          .catch(function () {});
+      };
+    </script>
   </body>
 </html>

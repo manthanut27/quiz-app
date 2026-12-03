@@ -1,0 +1,20 @@
+{
+  "palettes": [
+    "blue-black-cornflower"
+  ],
+  "types": [
+    "chivo"
+  ],
+  "dealt": [
+    "chivo",
+    "funnel",
+    "instrument"
+  ],
+  "moments": [
+    {
+      "id": "liquid-type",
+      "at": "2026-12-03T16:27:23.843Z",
+      "seed": "35a78df8"
+    }
+  ]
+}

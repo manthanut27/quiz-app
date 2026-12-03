@@ -1,0 +1,122 @@
+{
+  "package.json": {
+    "mtime": 1796314804.9185147,
+    "seen": 1796315054.1608102,
+    "ast_hash": "96df3f6790e2f868c1bba98237fece9a",
+    "semantic_hash": "96df3f6790e2f868c1bba98237fece9a"
+  },
+  "src/App.jsx": {
+    "mtime": 1796314804.930568,
+    "seen": 1796315054.1608155,
+    "ast_hash": "efe3a6e594cf786fbb65d999a1850ae8",
+    "semantic_hash": "efe3a6e594cf786fbb65d999a1850ae8"
+  },
+  "src/context/QuizContext.jsx": {
+    "mtime": 1796314804.9315655,
+    "seen": 1796315054.1608176,
+    "ast_hash": "715eaed3df139471f90b3f76a4eaa33f",
+    "semantic_hash": "715eaed3df139471f90b3f76a4eaa33f"
+  },
+  "src/data/questions.js": {
+    "mtime": 1796314804.9325666,
+    "seen": 1796315054.1608186,
+    "ast_hash": "f8eabc3e31eca62eadc941ff22f5411d",
+    "semantic_hash": "f8eabc3e31eca62eadc941ff22f5411d"
+  },
+  "src/main.jsx": {
+    "mtime": 1796314804.9325666,
+    "seen": 1796315054.16082,
+    "ast_hash": "25658096438e1e86d4abb4a7f31a79c2",
+    "semantic_hash": "25658096438e1e86d4abb4a7f31a79c2"
+  },
+  "src/pages/Home.jsx": {
+    "mtime": 1796314804.9335644,
+    "seen": 1796315054.160821,
+    "ast_hash": "2a1a0310c9cebf25d18796ec87901886",
+    "semantic_hash": "2a1a0310c9cebf25d18796ec87901886"
+  },
+  "src/pages/Leaderboard.jsx": {
+    "mtime": 1796314804.9345703,
+    "seen": 1796315054.160822,
+    "ast_hash": "073cdf49af92b7080f23f2e039c399f5",
+    "semantic_hash": "073cdf49af92b7080f23f2e039c399f5"
+  },
+  "src/pages/Play.jsx": {
+    "mtime": 1796314804.9345703,
+    "seen": 1796315054.160823,
+    "ast_hash": "f2328565be15833ba61787f76dc939fd",
+    "semantic_hash": "f2328565be15833ba61787f76dc939fd"
+  },
+  "src/pages/QuizSelect.jsx": {
+    "mtime": 1796314804.9414535,
+    "seen": 1796315054.160824,
+    "ast_hash": "9dae3dc6d25edefc00bd6fe64999e26a",
+    "semantic_hash": "9dae3dc6d25edefc00bd6fe64999e26a"
+  },
+  "src/pages/Score.jsx": {
+    "mtime": 1796314804.9424503,
+    "seen": 1796315054.160825,
+    "ast_hash": "67934aeaea9c878fa6e158e8b6ce8ea0",
+    "semantic_hash": "67934aeaea9c878fa6e158e8b6ce8ea0"
+  },
+  "vite.config.js": {
+    "mtime": 1796314804.9466748,
+    "seen": 1796315054.1608262,
+    "ast_hash": "3873e8d6382648ab43abb3663a501a61",
+    "semantic_hash": "3873e8d6382648ab43abb3663a501a61"
+  },
+  "README.md": {
+    "mtime": 1796314804.9165175,
+    "seen": 1796315054.1608274,
+    "ast_hash": "b6e647cee761cdc1d59d98b6e7643e59",
+    "semantic_hash": "b6e647cee761cdc1d59d98b6e7643e59"
+  },
+  "index.html": {
+    "mtime": 1796314804.9175172,
+    "seen": 1796315054.160828,
+    "ast_hash": "b6a7e864c03ba20ac4ed4c065c100834",
+    "semantic_hash": "b6a7e864c03ba20ac4ed4c065c100834"
+  },
+  "public/icons/css.svg": {
+    "mtime": 1796314804.9195123,
+    "seen": 1796315054.160829,
+    "ast_hash": "14e532d6355905736cb485fb36158cfc",
+    "semantic_hash": "14e532d6355905736cb485fb36158cfc"
+  },
+  "public/icons/html.svg": {
+    "mtime": 1796314804.920514,
+    "seen": 1796315054.16083,
+    "ast_hash": "11b97670d97286c889db5294499087e8",
+    "semantic_hash": "11b97670d97286c889db5294499087e8"
+  },
+  "public/icons/icon.svg": {
+    "mtime": 1796314804.920514,
+    "seen": 1796315054.160831,
+    "ast_hash": "6bebd1f11182f07d3bdf30a9be15fc84",
+    "semantic_hash": "6bebd1f11182f07d3bdf30a9be15fc84"
+  },
+  "public/icons/js.svg": {
+    "mtime": 1796314804.921515,
+    "seen": 1796315054.160832,
+    "ast_hash": "e10fdfa31f3a34632c16629e525a3d32",
+    "semantic_hash": "e10fdfa31f3a34632c16629e525a3d32"
+  },
+  "public/icons/puzzle-icon.svg": {
+    "mtime": 1796314804.921515,
+    "seen": 1796315054.1608331,
+    "ast_hash": "e37d8a070f40885a0c5a7b3411f880aa",
+    "semantic_hash": "e37d8a070f40885a0c5a7b3411f880aa"
+  },
+  "public/icons/quiz.svg": {
+    "mtime": 1796314804.9295657,
+    "seen": 1796315054.160834,
+    "ast_hash": "3f2e0f79dbe96bf17ece4652401658a2",
+    "semantic_hash": "3f2e0f79dbe96bf17ece4652401658a2"
+  },
+  "public/icons/user.svg": {
+    "mtime": 1796314804.9295657,
+    "seen": 1796315054.1608348,
+    "ast_hash": "f3ce7d2bfb8e8b48ff6af8ab0894d2f9",
+    "semantic_hash": "f3ce7d2bfb8e8b48ff6af8ab0894d2f9"
+  }
+}

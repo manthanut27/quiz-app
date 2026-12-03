@@ -1,0 +1,270 @@
+{
+ "start": "2026-12-03T16:27:23.730Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-12-03T16:34:26.704Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 18,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-03T16:38:17.630Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 11,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-03T16:53:36.030Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 4,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "dist/index.html",
+  "dir": "C:\\Users\\manthan\\Desktop\\dev projects\\quiz-app",
+  "kind": "software",
+  "start": "2026-12-03T16:27:23.730Z",
+  "by": "start.mjs",
+  "url": null,
+  "root": "dist",
+  "category": "Web development quiz app",
+  "primary": "Start a quiz"
+ },
+ "manual": true,
+ "roundKey": "54043aaa9d180ee2:da39a3ee",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "54043aaa9d180ee2",
+ "page": "dist/index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "contrast",
+    "where": "div.panel.panel--flush > div > div.mono:nth-of-type(2) > span:nth-of-type(1) \"PASS THRESHOLD: 50%\"",
+    "msg": "body text over a effect reads at 3.6:1 at its worst tenth (needs 4.5:1), on a busy ground",
+    "fix": "put the text on a calm part of the picture, or on a solid panel",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "contrast"
+    ],
+    "wheres": [
+     "div.panel.panel--flush > div > div.mono:nth-of-type(2) > span:nth-of-type(1) \"PASS THRESHOLD: 50%\""
+    ]
+   },
+   {
+    "check": "contrast",
+    "where": "div.panel.panel--flush > div > div.mono:nth-of-type(2) > span:nth-of-type(2) \"STATUS: PASSING\"",
+    "msg": "body text over a effect reads at 3.6:1 at its worst tenth (needs 4.5:1)",
+    "fix": "put the text on a calm part of the picture, or on a solid panel",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "contrast"
+    ],
+    "wheres": [
+     "div.panel.panel--flush > div > div.mono:nth-of-type(2) > span:nth-of-type(2) \"STATUS: PASSING\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#tracks \"Three quiz tracksEach track holds 10 mul\"",
+    "msg": "the section's content does not fit it: its lowest content ends 831px below its top, past 828px (the section less 72px of bottom padding) (SR-2)",
+    "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height",
+     "screen-height"
+    ],
+    "wheres": [
+     "section#tracks \"Three quiz tracksEach track holds 10 mul\"",
+     "#tracks section.section \"Three quiz tracksEach track hold\""
+    ]
+   },
+   {
+    "check": "cut-text",
+    "where": "div.hero-ui > div.hero-ui__opts > button.hero-ui__opt:nth-of-type(4) > span.mono \"D\"",
+    "msg": "cut 8px at the bottom by the overflow of main#top > section.hero.hero--split (and 1 more like it: \"<url>\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "cut-text"
+    ],
+    "wheres": [
+     "div.hero-ui > div.hero-ui__opts > button.hero-ui__opt:nth-of-type(4) > span.mono \"D\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "copy-headings",
+    "where": "h2#rules-h \"Round format and scoring\"",
+    "msg": "\"Round format and scoring\" names no product, part, place or section (the one brand line a page may have)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(2) > a.nav__link \"Tracks\"",
+    "msg": "\"Tracks\" goes to /quiz-select, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(3) > a.nav__link \"Leaderboard\"",
+    "msg": "\"Leaderboard\" goes to /leaderboard, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-length",
+    "where": "h1#hero-h \"Web development quizzes for front-end pr\"",
+    "msg": "a headline of 6 words on 4 lines at 69.1px: a paragraph set in display type",
+    "fix": "cut the heading to one short line (2 to 12 words) and move the rest into the text under it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"start a quiz\"",
+    "msg": "\"start a quiz\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "section#rules \"Round format and scoring\"",
+    "msg": "pictures, effects and mocks cover 21% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 90,
+   "layout": 14
+  }
+ },
+ "open": [
+  {
+   "check": "contrast",
+   "where": "div.panel.panel--flush > div > div.mono:nth-of-type(2) > span:nth-of-type(1) \"PASS THRESHOLD: 50%\"",
+   "msg": "body text over a effect reads at 3.6:1 at its worst tenth (needs 4.5:1), on a busy ground",
+   "fix": "put the text on a calm part of the picture, or on a solid panel",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "contrast"
+   ],
+   "wheres": [
+    "div.panel.panel--flush > div > div.mono:nth-of-type(2) > span:nth-of-type(1) \"PASS THRESHOLD: 50%\""
+   ]
+  },
+  {
+   "check": "contrast",
+   "where": "div.panel.panel--flush > div > div.mono:nth-of-type(2) > span:nth-of-type(2) \"STATUS: PASSING\"",
+   "msg": "body text over a effect reads at 3.6:1 at its worst tenth (needs 4.5:1)",
+   "fix": "put the text on a calm part of the picture, or on a solid panel",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "contrast"
+   ],
+   "wheres": [
+    "div.panel.panel--flush > div > div.mono:nth-of-type(2) > span:nth-of-type(2) \"STATUS: PASSING\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#tracks \"Three quiz tracksEach track holds 10 mul\"",
+   "msg": "the section's content does not fit it: its lowest content ends 831px below its top, past 828px (the section less 72px of bottom padding) (SR-2)",
+   "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height",
+    "screen-height"
+   ],
+   "wheres": [
+    "section#tracks \"Three quiz tracksEach track holds 10 mul\"",
+    "#tracks section.section \"Three quiz tracksEach track hold\""
+   ]
+  },
+  {
+   "check": "cut-text",
+   "where": "div.hero-ui > div.hero-ui__opts > button.hero-ui__opt:nth-of-type(4) > span.mono \"D\"",
+   "msg": "cut 8px at the bottom by the overflow of main#top > section.hero.hero--split (and 1 more like it: \"<url>\")",
+   "fix": "give the text room: no overflow clipping a line, no line past its box",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "cut-text"
+   ],
+   "wheres": [
+    "div.hero-ui > div.hero-ui__opts > button.hero-ui__opt:nth-of-type(4) > span.mono \"D\""
+   ]
+  }
+ ],
+ "waived": [],
+ "warnCount": 6,
+ "at": "2026-12-03T16:53:36.031Z",
+ "openTold": true
+}
